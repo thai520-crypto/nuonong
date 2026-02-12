@@ -3,201 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>安徽诺农商城 - 100款地道徽产精选</title>
+    <title>安徽诺农商城 - 地道徽产精选</title>
     <style>
-        :root { --main-green: #2e7d32; --accent-orange: #f57c00; --bg-light: #f9fbf9; }
-        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg-light); margin: 0; color: #333; line-height: 1.6; }
+        :root { --main-green: #2e7d32; --price-red: #d32f2f; --wechat: #07c160; --alipay: #1677ff; --unionpay: #625df5; }
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f5f7f4; color: #333; line-height: 1.6; }
 
-        /* 顶部导航布局 */
-        header { background: #fff; border-bottom: 3px solid var(--main-green); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-wrap: wrap; gap: 15px; }
+        /* 导航栏 */
+        header { background: #fff; border-bottom: 3px solid var(--main-green); padding: 12px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-wrap { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-wrap: wrap; gap: 10px; }
         .logo { font-size: 24px; font-weight: bold; color: var(--main-green); text-decoration: none; }
-        .search-group { display: flex; border: 2px solid var(--main-green); border-radius: 6px; background: #fff; }
-        .search-group select { border: none; padding: 10px; background: #f0f0f0; outline: none; border-right: 1px solid #ddd; }
-        .search-group input { border: none; padding: 10px; width: 220px; outline: none; }
-        .search-group button { background: var(--main-green); color: white; border: none; padding: 0 20px; cursor: pointer; font-weight: bold; }
+        .search-row { display: flex; border: 2px solid var(--main-green); border-radius: 6px; overflow: hidden; }
+        .search-row input { border: none; padding: 10px; width: 200px; outline: none; }
+        .search-row button { background: var(--main-green); color: white; border: none; padding: 0 15px; cursor: pointer; }
 
-        /* 轮播图预览 */
+        /* 轮播图 */
         .banner { width: 100%; height: 350px; background: #1a3320; overflow: hidden; position: relative; }
-        .banner-track { display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; }
+        .banner-track { display: flex; transition: transform 0.6s ease-in-out; height: 100%; }
         .slide { min-width: 100%; height: 100%; position: relative; }
         .slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
-        .slide-info { position: absolute; top: 50%; left: 10%; transform: translateY(-50%); color: white; }
-        .slide-info h2 { font-size: 36px; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .slide-txt { position: absolute; top: 50%; left: 10%; transform: translateY(-50%); color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
 
-        /* 商品列表 */
-        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-        .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; position: relative; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
-        .card img { width: 100%; height: 190px; object-fit: cover; background: #eee; }
-        .badge { position: absolute; top: 10px; left: 10px; background: var(--accent-orange); color: white; padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+        /* 商品展示区 */
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; position: relative; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 180px; object-fit: cover; background: #eee; }
         .card-body { padding: 15px; }
-        .card-body h3 { margin: 0 0 10px; font-size: 16px; height: 44px; overflow: hidden; color: #444; }
-        .price { color: #d32f2f; font-size: 22px; font-weight: bold; }
+        .card-body h3 { margin: 0 0 10px; font-size: 15px; height: 42px; overflow: hidden; }
+        .price { color: var(--price-red); font-size: 22px; font-weight: bold; }
 
-        /* 详情与购买弹窗 */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; overflow-y: auto; }
-        .modal-content { background: #fff; width: 95%; max-width: 950px; margin: 40px auto; border-radius: 16px; padding: 30px; position: relative; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .close { position: absolute; top: 20px; right: 25px; font-size: 35px; cursor: pointer; color: #999; }
-        .m-layout { display: flex; gap: 40px; flex-wrap: wrap; }
-        .m-img { flex: 1; min-width: 300px; }
-        .m-img img { width: 100%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .m-form { flex: 1.2; min-width: 300px; }
-        .order-box { background: #fdfaf5; padding: 25px; border-radius: 12px; border: 1px solid #eee; margin-top: 20px; }
-        .order-box input, .order-box textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
-        .pay-btn { width: 100%; padding: 16px; background: var(--main-green); color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 18px; transition: 0.2s; }
-        .pay-btn:hover { background: #1b5e20; }
-        .desc-text { margin-top: 30px; border-top: 1px solid #eee; padding-top: 25px; color: #555; text-align: justify; line-height: 1.8; }
+        /* 详情弹窗 */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; overflow-y: auto; }
+        .m-box { background: #fff; width: 95%; max-width: 900px; margin: 40px auto; border-radius: 15px; padding: 30px; position: relative; }
+        .close { position: absolute; top: 15px; right: 20px; font-size: 35px; cursor: pointer; color: #999; }
+        .m-grid { display: flex; gap: 30px; flex-wrap: wrap; }
+        .m-left, .m-right { flex: 1; min-width: 300px; }
+        .m-left img { width: 100%; border-radius: 10px; }
+        
+        /* 购买与支付区域 */
+        .buy-area { background: #fdfaf5; padding: 20px; border-radius: 10px; border: 1px solid #eee; margin-top: 15px; }
+        .qty-input { width: 100px; padding: 10px; border: 2px solid var(--main-green); border-radius: 5px; outline: none; font-size: 18px; text-align: center; }
+        .order-form input, .order-form textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        
+        /* 支付按钮组 */
+        .pay-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .pay-btn { padding: 15px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .wechat { background: var(--wechat); }
+        .alipay { background: var(--alipay); }
+        .unionpay { background: var(--unionpay); }
+
+        footer { background: #333; color: #fff; text-align: center; padding: 40px 20px; margin-top: 50px; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="nav-container">
+    <div class="nav-wrap">
         <a href="#" class="logo">安徽诺农商城</a>
-        <div class="search-group">
-            <select id="categorySelector">
-                <option value="all">全部产品</option>
-                <option value="名优茶">名优茶</option>
-                <option value="大别山山货">大别山货</option>
-                <option value="徽派干货">徽派干货</option>
-                <option value="江淮粮油">江淮粮油</option>
-            </select>
-            <input type="text" id="searchInput" placeholder="搜索 1-100 元地道徽产...">
-            <button onclick="handleSearch()">搜索</button>
+        <div class="search-row">
+            <input type="text" id="sInput" placeholder="搜 1-100 元特产...">
+            <button onclick="doSearch()">搜 索</button>
         </div>
     </div>
 </header>
 
 <div class="banner">
-    <div class="banner-track" id="bannerTrack">
-        </div>
+    <div class="banner-track" id="bTrack"></div>
 </div>
 
 <div class="container">
-    <h3 id="resultCount">正在为您精选安徽好物...</h3>
-    <div class="grid" id="productGrid"></div>
+    <h3 id="statLine">安徽诺农商城：精选 100 件地道徽产 (1-100元)</h3>
+    <div class="grid" id="pGrid"></div>
 </div>
 
-<div id="productModal" class="modal">
-    <div class="modal-content">
+<div id="pModal" class="modal">
+    <div class="m-box">
         <span class="close" onclick="closeModal()">&times;</span>
-        <div id="modalContent"></div>
+        <div id="mBody"></div>
     </div>
 </div>
 
-<script>
-    // 1. 轮播图配置 (10张大图)
-    const bannerData = [
-        {t: "黄山毛峰核心茶园", kw: "tea,plantation"}, {t: "大别山原始生态林", kw: "mountain,forest"},
-        {t: "徽州古村落秋收", kw: "village,china"}, {t: "江淮万亩优质稻田", kw: "rice,field"},
-        {t: "亳州中药材交易中心", kw: "herbs,market"}, {t: "宣城非遗手工艺", kw: "craft,china"},
-        {t: "砀山酥梨百年果园", kw: "pear,orchard"}, {t: "农家手工挂面制作", kw: "noodle,handmade"},
-        {t: "大别山土蜂蜜基地", kw: "honey,bee"}, {t: "巢湖银鱼捕捞季节", kw: "fish,lake"}
-    ];
+<footer>
+    <h3>安徽诺农商城 - 专注地道安徽农产</h3>
+    <p>全站商品 1-100 元 | 支持中国主流支付方式 | 产地直供</p>
+    <p style="color:#888;">© 2026 安徽诺农商城 版权所有</p>
+</footer>
 
-    const track = document.getElementById('bannerTrack');
-    track.innerHTML = bannerData.map(b => `
+<script>
+    // 轮播图数据
+    const banners = [
+        {t: "大别山核心生态产区", kw: "mountain,china"},
+        {t: "黄山毛峰贡茶基地", kw: "tea,leaf"},
+        {t: "江淮沃野万亩稻田", kw: "rice,field"},
+        {t: "诺农商城·源头直发", kw: "agriculture,farm"}
+    ];
+    const track = document.getElementById('bTrack');
+    track.innerHTML = banners.map(b => `
         <div class="slide">
-            <img src="https://loremflickr.com/1200/400/agriculture,${b.kw}?random=${Math.random()}">
-            <div class="slide-info"><h2>${b.t}</h2><p>诺农商城 · 源头直供</p></div>
+            <img src="https://loremflickr.com/1200/400/${b.kw}?random=${Math.random()}" onerror="this.src='https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=1200'">
+            <div class="slide-txt"><h1>${b.t}</h1><p>探寻江淮地道原味 | 微信·支付宝·银联</p></div>
         </div>
     `).join('');
+    let idx = 0;
+    setInterval(() => { idx = (idx + 1) % banners.length; track.style.transform = `translateX(-${idx * 100}%)`; }, 4500);
 
-    let bIdx = 0;
-    setInterval(() => {
-        bIdx = (bIdx + 1) % 10;
-        track.style.transform = `translateX(-${bIdx * 100}%)`;
-    }, 4500);
-
-    // 2. 生成100个商品数据
-    const cats = ['名优茶', '大别山山货', '徽派干货', '江淮粮油'];
+    // 商品数据
     const products = [];
-    for(let i=1; i<=100; i++) {
-        const cat = cats[i % 4];
+    const cats = ['名优茶', '山货', '干货', '粮油'];
+    
+    // 置顶：1元规格
+    products.push({ id: 0, cat: '自主下单', name: '【1元链接】安徽农产结算/补差价专用', price: 1.00, img: 'https://images.unsplash.com/photo-1506484334402-40f2269bd39f?w=400', desc: '下单说明：单价1元，请根据协商好的金额填写购买数量即可。' });
+
+    for(let i=1; i<=99; i++) {
+        const c = cats[i % 4];
         products.push({
-            id: i,
-            cat: cat,
-            name: `安徽诺农甄选 - ${cat}系列 ${100+i}号`,
-            price: (Math.random() * 99 + 1).toFixed(2), // 严格限制 1-100 元
-            img: `https://loremflickr.com/400/300/farm,${cat === '名优茶' ? 'tea' : (cat === '大别山山货' ? 'mushroom' : 'food')}?lock=${i}`,
-            desc: `【产品溯源】本品产自安徽核心农产品产区。我们始终坚持“不跨区、不混仓、不添加”的诺农原则，确保每一份送到您手中的产品都带有江淮大地的原始芬芳。
-            
-【详细介绍】作为安徽诺农商城的明星产品，这款${cat}在当地已经有超过五十年的种植或制作历史。每一份重量均为500g左右的精装规格。我们深入大别山腹地与农户签订直供协议，砍掉所有中间加价环节，将价格严格控制在100元以内的惠民区间。
-            
-【工艺标准】本品采用传统工艺与现代安全监测相结合。以茶叶为例，坚持手工采摘、炭火烘焙；山货则采用自然阳光晾晒，绝不使用二氧化硫熏蒸。每一道工序都凝结了江淮劳动人民对食物的敬畏。
-            
-【口感与营养】口感纯正地道，保留了食物最原始的微量元素。长期食用不仅能满足挑剔的味蕾，更能感受到大自然最真诚的馈赠。诺农商城承诺：所有产品均通过了国家基础农业残留检测，100%绿色安全。
-            
-【社会价值】您每产生一笔订单，都在直接助力安徽乡村振兴。我们采用合作社模式，利润直接反馈给种植农户。感谢您与诺农商城一起，守护这份源自江淮山水的好味道。如果您对产品有任何建议，欢迎随时联系我们的产地专员...`
+            id: i, cat: c, name: `安徽诺农精选 - ${c}系列 ${100+i}号`, price: (Math.random() * 99 + 1).toFixed(2),
+            img: `https://loremflickr.com/400/300/agriculture,${c === '名优茶' ? 'tea' : 'food'}?lock=${i}`,
+            desc: `【诺农甄选】源自安徽产地直供。${c}系列严选核心产区，无添加、更健康。每一份产品都蕴含江淮大地的自然灵气，是您家庭食用或馈赠亲友的地道选择。`
         });
     }
 
-    // 3. 核心逻辑
-    function render(data) {
-        const grid = document.getElementById('productGrid');
-        grid.innerHTML = data.map(p => `
-            <div class="card" onclick="showDetail(${p.id})">
-                <span class="badge">${p.cat}</span>
-                <img src="${p.img}" loading="lazy">
+    function render(list) {
+        document.getElementById('pGrid').innerHTML = list.map(p => `
+            <div class="card" onclick="openModal(${p.id})">
+                <img src="${p.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Nuonong'">
                 <div class="card-body">
+                    <div style="font-size:12px;color:var(--main-green)"># ${p.cat}</div>
                     <h3>${p.name}</h3>
                     <div class="price">￥${p.price}</div>
                 </div>
             </div>
         `).join('');
-        document.getElementById('resultCount').innerText = `为您精选 ${data.length} 件地道徽产（1-100元）`;
     }
 
-    function handleSearch() {
-        const cat = document.getElementById('categorySelector').value;
-        const key = document.getElementById('searchInput').value.toLowerCase();
-        let filtered = products;
-        if(cat !== 'all') filtered = filtered.filter(i => i.cat === cat);
-        if(key) filtered = filtered.filter(i => i.name.toLowerCase().includes(key));
-        render(filtered);
-    }
+    let currP = null;
 
-    function showDetail(id) {
-        const p = products.find(i => i.id === id);
-        document.getElementById('modalContent').innerHTML = `
-            <div class="m-layout">
-                <div class="m-img"><img src="${p.img}"></div>
-                <div class="m-form">
-                    <h2 style="margin-top:0;">${p.name}</h2>
-                    <div class="price" style="font-size:32px; margin:15px 0;">￥${p.price}</div>
-                    <div class="order-box">
-                        <label>联系电话</label>
-                        <input type="tel" id="user_phone" placeholder="请输入您的手机号码">
-                        <label>收货地址</label>
-                        <textarea id="user_addr" placeholder="请输入详细收货地址（省市区街道）"></textarea>
-                        <button class="pay-btn" onclick="goPay()">发起微信/支付宝安全支付</button>
+    function openModal(id) {
+        currP = products.find(i => i.id === id);
+        document.getElementById('mBody').innerHTML = `
+            <div class="m-grid">
+                <div class="m-left"><img src="${currP.img}"></div>
+                <div class="m-right">
+                    <h2 style="margin-top:0;">${currP.name}</h2>
+                    <div class="price" style="font-size:30px;">￥${currP.price} <span style="font-size:14px;color:#999;">/ 份</span></div>
+                    <div class="buy-area">
+                        <div style="margin-bottom:10px;">选购数量：<input type="number" id="qty" class="qty-input" value="1" min="1" oninput="updateT()"></div>
+                        <div style="font-size:20px;">订单总额：<span id="total" style="color:var(--price-red);font-weight:bold;">￥${currP.price}</span></div>
+                        <div class="order-form">
+                            <input type="tel" id="u_tel" placeholder="收货手机号">
+                            <textarea id="u_addr" rows="2" placeholder="详细收货地址"></textarea>
+                        </div>
+                        <div class="pay-group">
+                            <button class="pay-btn wechat" onclick="pay('微信支付')">微信支付 (WeChat Pay)</button>
+                            <button class="pay-btn alipay" onclick="pay('支付宝')">支付宝 (Alipay)</button>
+                            <button class="pay-btn unionpay" onclick="pay('银联/云闪付')">银联/云闪付 (UnionPay)</button>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="desc-text">
-                <h4 style="color:var(--main-green)">产品深度图文简介</h4>
-                <p>${p.desc}</p>
+            <div style="margin-top:20px;border-top:1px solid #eee;padding-top:20px;color:#666;">
+                <h4>产品简介</h4><p>${currP.desc}</p>
             </div>
         `;
-        document.getElementById('productModal').style.display = 'block';
+        document.getElementById('pModal').style.display = 'block';
         document.body.style.overflow = 'hidden';
     }
 
-    function closeModal() {
-        document.getElementById('productModal').style.display = 'none';
-        document.body.style.overflow = 'auto';
+    function updateT() { const q = document.getElementById('qty').value || 0; document.getElementById('total').innerText = `￥${(q * currP.price).toFixed(2)}`; }
+    function closeModal() { document.getElementById('pModal').style.display = 'none'; document.body.style.overflow = 'auto'; }
+
+    function pay(method) {
+        const tel = document.getElementById('u_tel').value;
+        const addr = document.getElementById('u_addr').value;
+        const qty = document.getElementById('qty').value;
+        if(!tel || !addr) return alert("请填写完整的收货信息！");
+        const info = `【诺农商城新订单】\n方式：${method}\n产品：${currP.name}\n总计：￥${(qty * currP.price).toFixed(2)}\n电话：${tel}\n地址：${addr}`;
+        navigator.clipboard.writeText(info).then(() => {
+            alert(`订单已生成并复制！\n支付方式：${method}\n\n请在支付成功后，将已复制的订单信息发送给客服人员确认。`);
+        });
     }
 
-    function goPay() {
-        const tel = document.getElementById('user_phone').value;
-        const addr = document.getElementById('user_addr').value;
-        if(!tel || !addr) return alert("为了确保配送准确，请填写电话和地址！");
-        alert("订单信息确认成功！正在为您加密数据并唤起微信/支付宝支付网关...");
-    }
-
+    function doSearch() { const v = document.getElementById('sInput').value.toLowerCase(); render(products.filter(i => i.name.toLowerCase().includes(v))); }
     render(products);
 </script>
 </body>
